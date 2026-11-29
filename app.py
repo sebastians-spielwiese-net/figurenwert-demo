@@ -10,13 +10,17 @@ Lauffähig mit: streamlit run app.py
 import numpy as np
 import streamlit as st
 
+# ruff: noqa: E402  (die Hilfsimporte stehen absichtlich hinter dem ersten Aufruf von modul_frisch)
+import modul_frisch
+
+modul_frisch.aktualisieren(__file__)      # vor den Hilfsimporten: nach einem Update neu laden, bevor einzelne Namen importiert werden
+
 import fw_auswertung as AU
 import fw_constants as C
 import fw_modell as M
 import fw_visualisierung as V
-import modul_frisch
 
-modul_frisch.aktualisieren(__file__)      # geänderte Hilfsmodule nach einem Update neu laden (Cloud behält sie sonst bis zum Neustart)
+modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
 
 st.set_page_config(page_title="Figurenwert – Sebastians Spielwiese", layout="wide")
 
